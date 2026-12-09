@@ -22,7 +22,7 @@ Ensure your `.env` contains:
 ```env
 OPENAI_BASE_URL=http://localhost:11434/v1
 OPENAI_API_KEY=ollama
-OPENAI_MODEL=qwen2.5:7b
+OPENAI_MODEL=ministral-3:8b
 ```
 
 ### 2. Install Dependencies & Run
