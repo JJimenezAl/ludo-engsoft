@@ -40,18 +40,26 @@ TOKENIZER_A = "gpt2"                 # the "older" one
 TOKENIZER_B = "bert-base-uncased"    # the "newer-ish" one (different family)
 
 # ---- the two paragraphs (you may replace with your own) --------------------
+# ---- the two paragraphs (you may replace with your own) --------------------
+#PARAGRAPH_EN = (
+#    "A large language model reads text as tokens, not words. The number of "
+#    "tokens — not the number of words — is what you are billed for and what "
+#    "must fit in the context window."
 PARAGRAPH_EN = (
-    "A large language model reads text as tokens, not words. The number of "
-    "tokens — not the number of words — is what you are billed for and what "
-    "must fit in the context window."
-)
+"This is a test in Spanish together with the English translation to see the difference in the token process."
+    "This exercise belongs to week one of the course Transformers, LLMs, RAG and Agents:"
+    "From Theory to Production (Ed. 2026-2027).)")
 # Same paragraph, in your language. The default is Spanish; replace it with
 # YOUR language for the exercise.
+#PARAGRAPH_MINE = (
 PARAGRAPH_MINE = (
-    "Un gran modelo de lenguaje lee el texto como tokens, no como palabras. "
-    "El número de tokens — no el de palabras — es lo que se te factura y lo "
-    "que tiene que caber en la ventana de contexto."
+"Esto es una prueba en castellano junto con la traducción al inglés para ver la diferencia en el proceso de tokens." 
+"Este ejercicio pertenece a la semana uno del curso Transformers, LLMs, RAG and Agents:" 
+"From Theory to Production (Ed. 2026-2027).)"
 )
+#    "El número de tokens — no el de palabras — es lo que se te factura y lo "
+#    "que tiene que caber en la ventana de contexto."
+#)
 
 # ---- four code-ish inputs for the tokenizer comparison ---------------------
 CODE_SAMPLES = {

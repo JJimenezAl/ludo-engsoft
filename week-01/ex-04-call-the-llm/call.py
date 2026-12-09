@@ -30,7 +30,7 @@ resp = client.chat.completions.create(
         {"role": "system", "content": "You are a terse assistant."},
         {"role": "user",   "content": "Say hello in one sentence."},
     ],
-    temperature=0.7,
+    temperature=0.0,
 )
 
 print(resp.choices[0].message.content)
