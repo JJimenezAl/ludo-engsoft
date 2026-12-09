@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EASY-ASSISTANT — RAG Chat & Context Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar: Assistants Management */
+        aside {
+            width: 320px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            font-size: 0.85rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+
+        .assistants-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .assistant-card {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .assistant-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .assistant-card.active {
+            border-color: var(--accent);
+            background-color: rgba(56, 189, 248, 0.08);
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        .assistant-card h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .assistant-card p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Main Workspace */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background-color: var(--bg-primary);
+            overflow: hidden;
+        }
+
+        .top-bar {
+            padding: 15px 25px;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .config-badge {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            background: var(--bg-tertiary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: var(--accent);
+        }
+
+        .content-split {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Chat Panel */
+        .chat-section {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border);
+            height: 100%;
+        }
+
+        .assistant-config-bar {
+            padding: 15px 20px;
+            background-color: rgba(30, 41, 59, 0.5);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .config-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .config-row label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            min-width: 100px;
+        }
+
+        .config-input, textarea.config-input {
+            flex: 1;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        textarea.config-input {
+            resize: vertical;
+            height: 60px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+        }
+
+        .config-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .doc-upload-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            line-height: 1.5;
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+
+        .message.user {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+            font-weight: 500;
+        }
+
+        .message.assistant {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .chat-input-area {
+            padding: 15px 20px;
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Inspection Panel */
+        .inspection-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #0b1120;
+            height: 100%;
+            overflow-hidden;
+        }
+
+        .inspection-header {
+            padding: 15px 20px;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .inspection-header h2 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--warning);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tokens-box {
+            display: flex;
+            gap: 12px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+        }
+
+        .token-chip {
+            background: var(--bg-tertiary);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .token-chip span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .inspection-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 12px;
+            width: 450px;
+            max-width: 90%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .modal-content h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group textarea {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group textarea {
+            height: 80px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 20px;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar: Assistants -->
+    <aside>
+        <div class="sidebar-header">
+            <h1>🤖 EASY-ASSISTANT</h1>
+            <button class="btn" onclick="openCreateModal()">+ New</button>
+        </div>
+        <div class="assistants-list" id="assistantsList">
+            <!-- Loaded dynamically -->
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main>
+        <div class="top-bar">
+            <div id="activeAssistantTitle" style="font-weight: 600; font-size: 1.05rem;">Select an assistant</div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <span class="config-badge" id="modelConfigBadge">Model: loading...</span>
+                <button class="btn btn-outline" id="deleteAssistantBtn" onclick="deleteActiveAssistant()" style="display:none; color: var(--danger); border-color: var(--danger);">Delete</button>
+            </div>
+        </div>
+
+        <div class="content-split">
+            <!-- Chat & Config Section -->
+            <div class="chat-section">
+                <!-- Assistant Configuration Editor -->
+                <div class="assistant-config-bar" id="configBar" style="display: none;">
+                    <div class="config-row">
+                        <label>System Prompt</label>
+                        <textarea class="config-input" id="editSystemPrompt" onchange="updateCurrentAssistantConfig()"></textarea>
+                    </div>
+                    <div class="config-row">
+                        <label>Prompt Template</label>
+                        <textarea class="config-input" id="editPromptTemplate" onchange="updateCurrentAssistantConfig()" placeholder="Use {context} and {user_input}"></textarea>
+                    </div>
+                    <div class="config-row">
+                        <label>Document (RAG)</label>
+                        <div class="doc-upload-area">
+                            <input type="file" id="docFileInput" accept=".txt,.md" style="font-size: 0.8rem; color: var(--text-muted);">
+                            <button class="btn btn-outline" onclick="uploadDocument()">Upload File</button>
+                            <span id="docStatusInfo" style="font-size: 0.75rem; color: var(--success);">No file uploaded</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chatMessages">
+                    <div class="empty-state">
+                        <h3>No assistant selected</h3>
+                        <p>Select or create an assistant from the sidebar to start chatting with RAG.</p>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-input-area" id="chatInputArea" style="display: none;">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Ask about the document..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+                    <button class="btn" onclick="sendChatMessage()">Send</button>
+                </div>
+            </div>
+
+            <!-- Context Inspection Panel -->
+            <div class="inspection-section">
+                <div class="inspection-header">
+                    <h2>🔍 Context & Prompt Inspector</h2>
+                    <div class="tokens-box" id="tokensBox">
+                        <div class="token-chip">Prompt: <span id="statPromptTokens">0</span></div>
+                        <div class="token-chip">Completion: <span id="statCompletionTokens">0</span></div>
+                        <div class="token-chip">Total: <span id="statTotalTokens">0</span></div>
+                    </div>
+                </div>
+                <div class="inspection-content" id="inspectionContent">
+// In this panel you will inspect:
+// 1. The exact prompt (System + History + Filled RAG Template) sent to the LLM.
+// 2. Proof that the full document file contents travel in every single conversation turn.
+// 3. Exact token usage counts returned by the OpenAI-compatible endpoint (Ollama).
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Assistant Modal -->
+    <div class="modal" id="createModal">
+        <div class="modal-content">
+            <h2>Create New Assistant</h2>
+            <div class="form-group">
+                <label>Assistant Name</label>
+                <input type="text" id="newAssName" placeholder="e.g., Code Reviewer">
+            </div>
+            <div class="form-group">
+                <label>System Prompt</label>
+                <textarea id="newAssSystem" placeholder="You are an expert..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Prompt Template (with {context} and {user_input})</label>
+                <textarea id="newAssTemplate">Context:
+----
+{context}
+----
+
+User message: {user_input}</textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeCreateModal()">Cancel</button>
+                <button class="btn" onclick="createAssistant()">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let assistants = [];
+        let activeAssistantId = null;
+        let chatHistory = []; // bare conversation turns [{"role": "user", "content": "..."}, {"role": "assistant", "content": "..."}]
+
+        async function init() {
+            await fetchConfig();
+            await loadAssistants();
+        }
+
+        async function fetchConfig() {
+            try {
+                const res = await fetch('/api/config');
+                const data = await res.json();
+                document.getElementById('modelConfigBadge').innerText = `Model: ${data.model}`;
+            } catch (err) {
+                console.error("Failed to fetch config", err);
+            }
+        }
+
+        async function loadAssistants() {
+            try {
+                const res = await fetch('/api/assistants');
+                assistants = await res.json();
+                renderAssistantsList();
+                if (assistants.length > 0 && !activeAssistantId) {
+                    selectAssistant(assistants[0].id);
+                } else if (activeAssistantId) {
+                    // Refresh active assistant if exists
+                    const current = assistants.find(a => a.id === activeAssistantId);
+                    if (current) selectAssistant(current.id);
+                }
+            } catch (err) {
+                console.error("Failed to load assistants", err);
+            }
+        }
+
+        function renderAssistantsList() {
+            const listEl = document.getElementById('assistantsList');
+            if (assistants.length === 0) {
+                listEl.innerHTML = '<div style="padding: 20px; color: var(--text-muted); text-align: center; font-size: 0.85rem;">No assistants found. Create one!</div>';
+                return;
+            }
+            listEl.innerHTML = assistants.map(a => `
+                <div class="assistant-card ${a.id === activeAssistantId ? 'active' : ''}" onclick="selectAssistant('${a.id}')">
+                    <h3>${escapeHtml(a.name)}</h3>
+                    <p>📄 ${a.document_filename || 'No document attached'}</p>
+                </div>
+            `).join('');
+        }
+
+        async function selectAssistant(id) {
+            activeAssistantId = id;
+            chatHistory = []; // Reset chat history on assistant switch
+            renderAssistantsList();
+
+            const assistant = assistants.find(a => a.id === id);
+            if (!assistant) return;
+
+            document.getElementById('activeAssistantTitle').innerText = assistant.name;
+            document.getElementById('deleteAssistantBtn').style.display = 'block';
+            document.getElementById('configBar').style.display = 'flex';
+            document.getElementById('chatInputArea').style.display = 'flex';
+
+            document.getElementById('editSystemPrompt').value = assistant.system_prompt;
+            document.getElementById('editPromptTemplate').value = assistant.prompt_template;
+
+            if (assistant.document_filename) {
+                document.getElementById('docStatusInfo').innerText = `Loaded: ${assistant.document_filename}`;
+            } else {
+                document.getElementById('docStatusInfo').innerText = 'No file uploaded';
+            }
+
+            // Load document preview status from server
+            try {
+                const res = await fetch(`/api/assistants/${id}/document`);
+                const docData = await res.json();
+                if (docData.filename) {
+                    document.getElementById('docStatusInfo').innerText = `Loaded: ${docData.filename} (${docData.content.length} chars)`;
+                }
+            } catch (err) {
+                console.error("Failed to load document info", err);
+            }
+
+            // Reset chat messages view
+            const chatMsgs = document.getElementById('chatMessages');
+            chatMsgs.innerHTML = `
+                <div class="message assistant">
+                    Hello! I am <strong>${escapeHtml(assistant.name)}</strong>. Upload a text or markdown document above and ask me anything about it. The entire document will be injected into your prompt on every turn!
+                </div>
+            `;
+            
+            document.getElementById('inspectionContent').innerText = '// Select an assistant, upload a document, and send a message to inspect the rendered prompt and token usage.';
+        }
+
+        function openCreateModal() {
+            document.getElementById('newAssName').value = '';
+            document.getElementById('newAssSystem').value = 'You are a knowledgeable assistant. Answer using only the provided context. If the answer cannot be found in the context, state that you don\'t know.';
+            document.getElementById('newAssTemplate').value = 'Context:\n----\n{context}\n----\n\nUser Question: {user_input}';
+            document.getElementById('createModal').classList.add('open');
+        }
+
+        function closeCreateModal() {
+            document.getElementById('createModal').classList.remove('open');
+        }
+
+        async function createAssistant() {
+            const name = document.getElementById('newAssName').value.trim();
+            const system_prompt = document.getElementById('newAssSystem').value.trim();
+            const prompt_template = document.getElementById('newAssTemplate').value.trim();
+
+            if (!name) {
+                alert('Please enter an assistant name.');
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/assistants', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ name, system_prompt, prompt_template })
+                });
+                const newAss = await res.json();
+                closeCreateModal();
+                await loadAssistants();
+                selectAssistant(newAss.id);
+            } catch (err) {
+                console.error("Failed to create assistant", err);
+                alert('Failed to create assistant');
+            }
+        }
+
+        async function updateCurrentAssistantConfig() {
+            if (!activeAssistantId) return;
+            const system_prompt = document.getElementById('editSystemPrompt').value;
+            const prompt_template = document.getElementById('editPromptTemplate').value;
+
+            try {
+                await fetch(`/api/assistants/${activeAssistantId}`, {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ system_prompt, prompt_template })
+                });
+                const assistant = assistants.find(a => a.id === activeAssistantId);
+                if (assistant) {
+                    assistant.system_prompt = system_prompt;
+                    assistant.prompt_template = prompt_template;
+                }
+            } catch (err) {
+                console.error("Failed to update assistant config", err);
+            }
+        }
+
+        async function deleteActiveAssistant() {
+            if (!activeAssistantId || !confirm('Are you sure you want to delete this assistant?')) return;
+            try {
+                await fetch(`/api/assistants/${activeAssistantId}`, { method: 'DELETE' });
+                activeAssistantId = null;
+                document.getElementById('configBar').style.display = 'none';
+                document.getElementById('chatInputArea').style.display = 'none';
+                document.getElementById('deleteAssistantBtn').style.display = 'none';
+                document.getElementById('activeAssistantTitle').innerText = 'Select an assistant';
+                document.getElementById('chatMessages').innerHTML = '<div class="empty-state"><h3>No assistant selected</h3><p>Select or create an assistant from the sidebar.</p></div>';
+                await loadAssistants();
+            } catch (err) {
+                console.error("Failed to delete assistant", err);
+            }
+        }
+
+        async function uploadDocument() {
+            if (!activeAssistantId) return;
+            const fileInput = document.getElementById('docFileInput');
+            if (fileInput.files.length === 0) {
+                alert('Please select a .txt or .md file first.');
+                return;
+            }
+            const file = fileInput.files[0];
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const res = await fetch(`/api/assistants/${activeAssistantId}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                if (!res.ok) {
+                    const err = await res.json();
+                    alert(err.detail || 'Upload failed');
+                    return;
+                }
+                const data = await res.json();
+                document.getElementById('docStatusInfo').innerText = `Loaded: ${data.filename} (${data.size} chars)`;
+                const assistant = assistants.find(a => a.id === activeAssistantId);
+                if (assistant) {
+                    assistant.document_filename = data.filename;
+                }
+                renderAssistantsList();
+                alert(`Document "${data.filename}" uploaded successfully! (${data.size} characters)`);
+            } catch (err) {
+                console.error("Upload error", err);
+                alert('Document upload failed');
+            }
+        }
+
+        async function sendChatMessage() {
+            if (!activeAssistantId) return;
+            const inputEl = document.getElementById('chatInput');
+            const message = inputEl.value.trim();
+            if (!message) return;
+
+            inputEl.value = '';
+            appendChatMessage('user', message);
+
+            // Add user message to local bare history
+            chatHistory.push({ role: 'user', content: message });
+
+            // Show loading bubble or indicator
+            const loadingId = 'loading-' + Date.now();
+            appendChatMessage('assistant', 'Thinking...', loadingId);
+
+            try {
+                const res = await fetch(`/api/assistants/${activeAssistantId}/chat`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ message, history: chatHistory.slice(0, -1) }) // previous history excluding latest
+                });
+                
+                const data = await res.json();
+                
+                // Remove loading bubble
+                const loadingEl = document.getElementById(loadingId);
+                if (loadingEl) loadingEl.remove();
+
+                if (!res.ok) {
+                    appendChatMessage('assistant', 'Error: ' + (data.detail || 'Failed to get response'));
+                    return;
+                }
+
+                appendChatMessage('assistant', data.reply);
+                chatHistory.push({ role: 'assistant', content: data.reply });
+
+                // Update Token counts
+                document.getElementById('statPromptTokens').innerText = data.usage.prompt_tokens;
+                document.getElementById('statCompletionTokens').innerText = data.usage.completion_tokens;
+                document.getElementById('statTotalTokens').innerText = data.usage.total_tokens;
+
+                // Update Inspector Panel with exact prompt sent
+                const inspection = data.inspection;
+                let inspectionText = `MODEL: ${inspection.model}\n`;
+                inspectionText += `DOCUMENT: ${inspection.document_filename || 'None'} (${inspection.document_chars} characters)\n`;
+                inspectionText += `==================================================\n`;
+                inspectionText += `MESSAGES SENT TO LLM THIS TURN (${inspection.messages.length} messages):\n`;
+                inspection.messages.forEach((m, idx) => {
+                    inspectionText += `--------------------------------------------------\n`;
+                    inspectionText += `[${idx}] ROLE: ${m.role.toUpperCase()}\n`;
+                    inspectionText += `CONTENT:\n${m.content}\n`;
+                });
+                document.getElementById('inspectionContent').innerText = inspectionText;
+
+            } catch (err) {
+                console.error("Chat error", err);
+                const loadingEl = document.getElementById(loadingId);
+                if (loadingEl) loadingEl.remove();
+                appendChatMessage('assistant', 'Network error connecting to backend.');
+            }
+        }
+
+        function appendChatMessage(role, text, customId = null) {
+            const chatMsgs = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `message ${role}`;
+            if (customId) div.id = customId;
+            div.innerHTML = role === 'assistant' ? formatMessageContent(text) : escapeHtml(text);
+            chatMsgs.appendChild(div);
+            chatMsgs.scrollTop = chatMsgs.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function formatMessageContent(str) {
+            return escapeHtml(str).replace(/\n/g, '<br>');
+        }
+
+        // Initialize app on load
+        window.onload = init;
+    </script>
+</body>
+</html>

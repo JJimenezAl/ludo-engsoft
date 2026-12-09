@@ -1,0 +1,755 @@
+ANÁLISIS MATEMÁTICO I · GRADO EN FÍSICA · UNED · MATERIAL COMPLEMENTARIO
+¿Qué significa demostrar algo en
+matemáticas?
+El teorema del valor medio como ejemplo
+Índice
+1 Verdad en física y verdad en matemáticas 2
+2 El lenguaje de los enunciados matemáticos 3
+2.1 Hipótesis y conclusión . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+2.2 Cuantificadores . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+2.3 Negar un enunciado . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3 ¿Qué es una demostración? 4
+3.1 Algunas técnicas de demostración . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.2 Cómo leer y escribir una demostración . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+4 El teorema del valor medio 5
+4.1 Disección del enunciado . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+4.2 Mapa de la demostración . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+4.3 El punto de partida . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+5 La cadena de demostraciones 7
+5.1 Del axioma del supremo a la acotación . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+5.2 El teorema de Weierstrass . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+5.3 El teorema de Fermat sobre extremos . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+5.4 El teorema de Rolle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+5.5 El teorema del valor medio . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+5.6 Mirando hacia atrás . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+6 ¿Son necesarias todas las hipótesis? 12
+7 Por qué le importa a un físico 12
+8 Errores frecuentes 13
+9 Ejercicios guiados 14
+10 Continuidad y derivabilidad sobre los racionales 15
+1
+¿Qué significa demostrar? Análisis Matemático I · UNED
+10.1 Primero, el dominio de la función . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+10.2 Límites tomados a través de puntos racionales . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+10.3 Continuidad: controlar los cambios de valor . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+10.4 Derivabilidad: controlar los cocientes incrementales . . . . . . . . . . . . . . . . . . . . . . . 16
+10.5 Relación con las nociones sobre los reales . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+10.6 Una derivada relativa nula no obliga a ser constante . . . . . . . . . . . . . . . . . . . . . . . 19
+10.7 Qué significa que Rolle falle sobre los racionales . . . . . . . . . . . . . . . . . . . . . . . . . 19
+1 Verdad en física y verdad en matemáticas
+En física, una ley se acepta porque concuerda con los experimentos con un grado altísimo de
+exigencia, que se codifica mediante procedimientos estadísticos sofisticados, y se abandona o se
+corrige en aquellos regímenes en los que deja de hacerlo: la mecánica de Newton es excelente hasta
+que las velocidades se acercan a la de la luz. Aunque la física usa asiduamente razonamientos
+matemáticos rigurosos, el conocimiento físico es, por naturaleza, acotado y aproximado en su
+relación con el experimento.
+En matemáticas, la situación es distinta. Un enunciado matemático se considera verdadero cuando
+existe una demostración: un razonamiento que, partiendo de unas pocas afirmaciones aceptadas
+de antemano (los axiomas) y de las definiciones, llega a la conclusión mediante pasos lógicos,
+cada uno de los cuales está justificado. Es decir, una demostración establece deductivamente
+una conclusión dentro de un marco predefinido. Una vez demostrado, un teorema no caduca: el
+teorema de Pitágoras es tan cierto hoy como lo fue hace dos mil quinientos años.
+Comprobar no es demostrar
+Consideremos la expresión n2 + n + 41. Para n = 0, 1, 2, 3, . . . obtenemos 41, 43, 47, 53, 61, 71, . . . ,
+todos son números primos. Si seguimos probando, encontraremos un primo para cada n desde 0
+hasta 39: cuarenta «experimentos» seguidos con éxito. Si esto fuera un experimento de laboratorio,
+un físico tendría motivos para proponer una ley. Sin embargo, para n = 40,
+402 + 40 + 41 = 1681 = 412,
+que no es primo. Moraleja: ningún número de ejemplos demuestra un enunciado que habla de infinitos
+casos si no cubre todos los casos posibles; en cambio, un solo contraejemplo basta para refutarlo.
+¿Por qué demostrar algo «evidente»?
+El teorema del valor medio, que estudiaremos con detalle, se puede aplicar a un ejemplo físico
+sencillo como sigue:
+Si un coche recorre 200 km en 2 horas, en algún instante su velocímetro ha marcado exacta-
+mente 100 km/h.
+Anotación 1: Formulación precisa
+Una formulación matemáticamente más precisa de este ejemplo toma s(t) como la distancia acumula-
+da en kilómetros y toma t como la variable en horas. Si s es continua en [0, 2], derivable en (0, 2) y
+s(2) − s(0) = 200, entonces
+∃c ∈ (0, 2) : s′(c) = 100 km/h.
+2
+¿Qué significa demostrar? Análisis Matemático I · UNED
+El velocímetro se entiende aquí como un indicador ideal de rapidez.
+Parece evidente. ¿Para qué demostrarlo? Hay tres buenas razones, y las tres aparecerán en este
+documento:
+1. La demostración precisa unas condiciones bajo las cuales la conclusión está garantizada.
+El enunciado necesita hipótesis precisas (continuidad, derivabilidad); sin ellas puede fallar
+(sección 6).
+2. Lo «evidente» descansa en algo nada evidente. El teorema es falso si trabajamos solo con
+números racionales. Su verdad depende de una propiedad profunda de los números reales,
+el axioma del supremo.
+3. Es una herramienta. De él se deduce, por ejemplo, que una magnitud con derivada nula es
+constante: la base matemática de toda ley de conservación (sección 7).
+2 El lenguaje de los enunciados matemáticos
+2.1 Hipótesis y conclusión
+La mayoría de los teoremas tienen la forma «si P, entonces Q», que se escribe P ⇒ Q. P son las
+hipótesis (lo que se supone) y Q la conclusión (lo que se afirma). Una implicación P ⇒ Q solo es
+falsa cuando P es verdadera y Q falsa; por eso, para demostrarla, suponemos P y deducimos Q.
+Tres enunciados emparentados que conviene no confundir:
+Implicación P ⇒ Q
+Recíproco Q ⇒ P no equivale a la implicación
+Contrarrecíproco (no Q) ⇒ (no P) sí equivale a la implicación
+Ejemplo: «si f es derivable en c, entonces f es continua en c» es verdadero. Su recíproco, «si f
+es continua en c, entonces es derivable en c», es falso: f (x) = |x| es continua en 0, pero no es
+derivable en 0. Su contrarecíproco, «si f no es continua en c, no es derivable en c», es verdadero
+porque la continuidad es un prerrequisito para la derivabilidad.
+2.2 Cuantificadores
+Los símbolos ∀ («para todo») y ∃ («existe») se llaman cuantificadores. Su orden importa. Compá-
+rense:
+∀x ∈ R ∃y ∈ R : y > x (verdadero: dado x, basta tomar y = x + 1),
+∃y ∈ R ∀x ∈ R : y > x (falso: no hay un número mayor que todos).
+En el primero, y puede depender de x; en el segundo, y debe servir para todos los x a la vez.
+Exactamente lo mismo ocurre en la definición de continuidad en su formulación ε − δ, donde δ
+puede depender de ε.
+2.3 Negar un enunciado
+Muchas demostraciones empiezan suponiendo que la conclusión es falsa, así que hay que saber
+negar con precisión:
+3
+¿Qué significa demostrar? Análisis Matemático I · UNED
+Enunciado Negación
+∀x, P(x) ∃x, no P(x)
+∃x, P(x) ∀x, no P(x)
+P y Q (no P) o (no Q)
+P ⇒ Q P y (no Q)
+Por ejemplo, « f está acotada en [a, b]» significa ∃K > 0 ∀x ∈ [a, b] : | f (x)| ≤ K. Su negación es
+∀K > 0 ∃x ∈ [a, b] : | f (x)| > K: por grande que sea K, la función lo supera en algún punto.
+3 ¿Qué es una demostración?
+Una demostración de un enunciado es una sucesión finita de afirmaciones que termina en
+el enunciado, en la que cada afirmación es
+un axioma,
+una definición o una hipótesis del enunciado,
+un resultado demostrado previamente, o
+una consecuencia lógica de afirmaciones anteriores de la sucesión.
+Las matemáticas son, así, un edificio: los axiomas son los cimientos, y cada teorema se apoya en
+otros anteriores. Una demostración tiene que poder ser comprobada paso a paso por cualquier
+lector escéptico, sin apelar a la intuición, a un dibujo informal o a la autoridad de nadie.
+Hoy en día existen programas, llamados asistentes de demostración, que comprueban demostra-
+ciones automáticamente; el teorema del valor medio está entre los resultados verificados por
+ordenador.
+3.1 Algunas técnicas de demostración
+Directa: se suponen las hipótesis y se encadenan deducciones hasta la conclusión.
+Por reducción al absurdo (contradicción): se supone que la conclusión es falsa y se deduce
+algo imposible. Como lo imposible no puede ocurrir, la conclusión es verdadera.
+Anotación 2: En la contradicción se mantienen las hipótesis
+Para demostrar P ⇒ Q por contradicción, se mantienen las hipótesis P y se supone, además,
+que Q es falsa. De P y la negación de Q se obtiene una contradicción.
+Por contrarrecíproco: para demostrar P ⇒ Q se demuestra (no Q) ⇒ (no P).
+Por casos: se divide la situación en casos que la cubren por completo y se trata cada uno
+por separado.
+Hay además una distinción importante para un físico. Una demostración de existencia («existe
+un c tal que. . . ») puede ser constructiva si indica cómo encontrar c, o no constructiva si solo
+garantiza que c existe. La demostración del teorema del valor medio es no constructiva: garantiza
+que existe un instante en el que el velocímetro marca 100 km/h, pero no indica cuál. Que
+una demostración de existencia no sea constructiva no quiere decir que no pueda existir otra
+demostración constructiva.
+4
+¿Qué significa demostrar? Análisis Matemático I · UNED
+3.2 Cómo leer y escribir una demostración
+1. Identifica con precisión las hipótesis y la conclusión. Escribe la conclusión en forma de
+cuantificadores.
+2. Antes de leer los detalles, busca la idea: ¿cuál es la estrategia? ¿Directa, por contradicción,
+por casos?
+3. En cada paso, pregúntate: ¿por qué es cierto esto? Debe ser una hipótesis, una definición, un
+resultado previo o una consecuencia lógica.
+4. Al terminar, comprueba que se han usado todas las hipótesis. Si alguna no se ha usado, o el
+teorema es más general de lo que dice, entonces el resultado se puede refinar eliminando
+hipótesis de partida o generalizando su enunciado.
+5. Al escribir: da nombre a cada objeto que introduzcas, justifica cada paso citando lo que usas,
+y no escribas nada que no sepas justificar.
+4 El teorema del valor medio
+Teorema (del valor medio)
+Sean a, b ∈ R, a < b y f : [a, b] → R continua. Es decir, sean a < b y sea f una función
+continua en el intervalo cerrado [a, b] y derivable en el intervalo abierto (a, b). Entonces
+existe un punto c ∈ (a, b) tal que
+f ′(c) = f (b) − f (a)
+b − a .
+Es el Teorema 11 de la sección 2.6 del Adams (p. 152), que lo demuestra en las pp. 156–157. Aquí
+lo enunciamos para referencia; su demostración será el Teorema 8 de la sección 5.
+x
+y
+A
+B
+a bc1 c2
+y = f (x)
+En c1 y c2 la recta tangente es paralela a la cuerda AB: puede haber más de un punto c.
+4.1 Disección del enunciado
+Hipótesis 1: f es continua en el intervalo cerrado [a, b], incluidos los extremos.
+Hipótesis 2: f es derivable en el intervalo abierto (a, b). No se exige derivabilidad en a ni en
+b.
+5
+¿Qué significa demostrar? Análisis Matemático I · UNED
+Conclusión: ∃ c ∈ (a, b) tal que f ′(c) = f (b) − f (a)
+b − a . Es un enunciado de existencia.
+Interpretación geométrica: la pendiente de la tangente en c coincide con la de la cuerda AB.
+Interpretación física: si f (t) es la posición en el instante t, la velocidad instantánea f ′(c)
+coincide en algún instante con la velocidad media.
+Lo que el teorema no dice: que c sea único (la figura muestra dos), ni dónde está, ni cómo
+calcularlo.
+Atención a los nombres en el Adams. En la traducción española, el Teorema 9 de la
+sección 1.4 y el Teorema 7 del Apéndice III también se llaman «Teorema del Valor Medio»,
+pero son otro resultado: el teorema del valor intermedio (en inglés, Intermediate Value Theorem),
+según el cual una función continua en [a, b] toma todos los valores comprendidos entre
+f (a) y f (b). En este documento, «teorema del valor medio» es siempre el Teorema 11 de la
+sección 2.6.
+4.2 Mapa de la demostración
+La demostración completa, desde los axiomas (y las propiedades elementales que damos por
+establecidas, como la continuidad o la diferenciabilidad), es una cadena de resultados. Cada flecha
+significa «se usa para demostrar». En cada recuadro se indica, en cursiva, la técnica principal de
+su demostración.
+Axioma del supremo
+Teorema 3: acotación
+contradicción
+Teorema 4: Weierstrass
+contradicción
+Teorema 7: Rolle
+por casos
+Teorema 8: valor medio
+directa
+Corolarios 9 y 10
+directa
+Definición de
+continuidad
+Lema 2: acotación local
+directa
+Definición de supremo
+Lema 1: aproximación
+del supremo
+contradicción
+Lema 5: límites
+y desigualdades
+contradicción
+Teorema 6: Fermat
+directa
+El axioma del supremo se usa, además, directamente en el Teorema 4. El Lema 1 solo usa la definición de supremo:
+sería cierto también en Q.
+4.3 El punto de partida
+Ninguna demostración parte de la nada. Conviene decir con total transparencia qué damos por
+establecido:
+6
+¿Qué significa demostrar? Análisis Matemático I · UNED
+Las propiedades algebraicas y de orden de los números reales (las reglas habituales de las
+desigualdades y del valor absoluto, incluida la desigualdad triangular).
+El axioma del supremo, que enunciamos a continuación.
+Las definiciones de límite, continuidad y derivada, y las reglas de cálculo que se demuestran
+a partir de ellas en los capítulos 1 y 2 del Adams: la suma, el producto y el cociente (con
+denominador no nulo) de funciones continuas son continuos; si existe l´ımx→c h(x), existen
+los límites laterales y coinciden con él; las constantes y la función identidad son continuas
+(y, por tanto, también los polinomios); la derivada de una suma es la suma de las derivadas,
+la de c f es c f ′ (en particular, la de − f es − f ′) y la de x ↦ → mx + n es m.
+Definición 4.1 (cota superior y supremo)
+Sea A ⊆ R. Un número s es una cota superior de A si x ≤ s para todo x ∈ A. Un número s
+es el supremo de A si es una cota superior de A y es menor o igual que cualquier otra cota
+superior de A. Se escribe s = sup A. (El Adams lo llama «cota superior mínima».)
+Axioma del supremo (completitud de R). Todo conjunto A ⊆ R no vacío y acotado
+superiormente tiene supremo en R.
+Este axioma no se demuestra: se acepta. Es lo que distingue a R de Q. Por ejemplo, el conjunto
+{x ∈ Q : x ≥ 0, 3x2 < 1} está acotado superiormente, pero su supremo, 1/√3, no es racional:
+dentro de Q no tiene supremo. Esa diferencia, aparentemente técnica, será decisiva.
+Definición 4.2 (continuidad)
+Sea f definida en [a, b] y sea c ∈ [a, b]. La función f es continua en c si
+∀ε > 0 ∃δ > 0 ∀x ∈ [a, b] : |x − c| < δ =⇒ | f (x) − f (c)| < ε.
+Es continua en [a, b] si lo es en cada punto de [a, b].
+Definición 4.3 (derivada)
+Sea f definida en un intervalo abierto que contiene a c. La función f es derivable en c si
+existe el límite
+f ′(c) = l´ım
+x→c
+f (x) − f (c)
+x − c .
+5 La cadena de demostraciones
+Cada resultado va precedido de su idea y seguido de un comentario sobre lo que se ha usado.
+Conviene leer primero la idea, intentar la demostración por cuenta propia y solo después leer la
+del texto.
+7
+¿Qué significa demostrar? Análisis Matemático I · UNED
+5.1 Del axioma del supremo a la acotación
+Lema 1 (propiedad de aproximación del supremo)
+Sea s = sup A. Para todo ε > 0 existe x ∈ A tal que x > s − ε.
+Idea s − ε es menor que s, así que no puede ser una cota superior.
+Demostración. Sea ε > 0. Supongamos, por reducción al absurdo, que no existe ningún x ∈ A con
+x > s − ε; es decir, x ≤ s − ε para todo x ∈ A. Entonces s − ε es una cota superior de A. Como s
+es el supremo, s ≤ s − ε, es decir, ε ≤ 0. Esto contradice ε > 0. ■
+Lema 2 (acotación local)
+Si f es continua en c ∈ [a, b], existen δ > 0 y K > 0 tales que | f (x)| ≤ K para todo x ∈ [a, b]
+con |x − c| < δ.
+Idea Cerca de c, los valores de f están cerca de f (c); en particular, no pueden ser enormes.
+Demostración. Aplicamos la definición de continuidad en c con ε = 1: existe δ > 0 tal que, si
+x ∈ [a, b] y |x − c| < δ, entonces | f (x) − f (c)| < 1. Para esos x, por la desigualdad triangular,
+| f (x)| ≤ | f (x) − f (c)| + | f (c)| < 1 + | f (c)|.
+Basta tomar K = 1 + | f (c)|. ■
+Obsérvese la técnica: la definición de continuidad vale para todo ε > 0, así que podemos elegir el que
+más nos convenga. Aquí basta ε = 1.
+Teorema 3 (de acotación)
+Si f es continua en [a, b], entonces f está acotada en [a, b]: existe K > 0 tal que | f (x)| ≤ K
+para todo x ∈ [a, b].
+Idea Avanzamos desde a hacia la derecha mientras f siga acotada, y consideramos «hasta dónde
+llegamos»: el supremo del conjunto de puntos alcanzados. La acotación local permite ir siempre un
+poco más allá de ese supremo, salvo que ya estemos en b.
+Demostración. Sea
+A = {x ∈ [a, b] : f está acotada en [a, x]}.
+El conjunto A no es vacío, porque a ∈ A (en [a, a] = {a}, f está acotada por | f (a)| + 1), y está
+acotado superiormente por b. Por el axioma del supremo existe α = sup A, y a ≤ α ≤ b.
+Como α ∈ [a, b] y f es continua en α, el Lema 2 da δ > 0 y K1 > 0 con | f (x)| ≤ K1 para todo
+x ∈ [a, b] con |x − α| < δ. Por el Lema 1, existe x0 ∈ A con x0 > α − δ; como x0 ∈ A, existe K0 > 0
+con | f (x)| ≤ K0 en [a, x0].
+Sea y = m´ın{α + δ/2, b}. Veamos que f está acotada en [a, y]. Sea x ∈ [a, y]. Si x ≤ x0, entonces
+| f (x)| ≤ K0. Si x > x0, entonces α − δ < x0 < x ≤ y ≤ α + δ/2, luego |x − α| < δ, y además
+x ∈ [a, b]; por tanto | f (x)| ≤ K1. En ambos casos, | f (x)| ≤ m´ax{K0, K1}. Como además a ≤ y ≤ b,
+se tiene y ∈ A y, por ser α una cota superior de A, y ≤ α.
+8
+¿Qué significa demostrar? Análisis Matemático I · UNED
+Si fuera α < b, tendríamos y = m´ın{α + δ/2, b} > α, en contradicción con y ≤ α. Por tanto,
+α = b, luego y = b y b ∈ A: f está acotada en [a, b]. ■
+Qué se ha usado: el axioma del supremo (para que exista α), los Lemas 1 y 2, y la continuidad en
+todos los puntos de [a, b], incluido b: no sabemos de antemano dónde estará α. El Adams demuestra
+este mismo teorema en el Apéndice III con otro argumento, basado en sucesiones: un teorema puede
+tener varias demostraciones, y todas son igual de válidas.
+5.2 El teorema de Weierstrass
+Teorema 4 (de Weierstrass)
+Si f es continua en [a, b], existen p, q ∈ [a, b] tales que
+f (p) ≤ f (x) ≤ f (q) para todo x ∈ [a, b].
+Es decir, f alcanza en [a, b] un valor mínimo y un valor máximo.
+En el Adams es el «Teorema Max-Min»: Teorema 8 de la sección 1.4 (enunciado) y Teorema 6 del
+Apéndice III (demostración).
+Idea Ya sabemos que f está acotada, así que el conjunto de sus valores tiene supremo M. Si f no
+tomara nunca el valor M, la función 1/(M − f ) sería continua y no acotada, lo que contradice el
+teorema anterior.
+Demostración. Por el Teorema 3, el conjunto V = { f (x) : x ∈ [a, b]} está acotado superiormente,
+y no es vacío. Por el axioma del supremo existe M = sup V, y f (x) ≤ M para todo x ∈ [a, b].
+Supongamos, por reducción al absurdo, que f (x)̸ = M para todo x ∈ [a, b]. Entonces M − f (x) >
+0 en todo [a, b], y la función
+g(x) = 1
+M − f (x)
+es continua en [a, b] (cociente de funciones continuas con denominador no nulo) y positiva. Por el
+Teorema 3, existe K > 0 con g(x) ≤ K para todo x ∈ [a, b], es decir, M − f (x) ≥ 1/K, o bien
+f (x) ≤ M − 1
+K para todo x ∈ [a, b].
+Entonces M − 1
+K es una cota superior de V menor que M, lo que contradice que M sea el supremo.
+Por tanto, existe q ∈ [a, b] con f (q) = M, y f (x) ≤ f (q) para todo x ∈ [a, b].
+Para el mínimo, aplicamos lo anterior a − f , que también es continua: existe p ∈ [a, b] con
+− f (x) ≤ − f (p), es decir, f (p) ≤ f (x), para todo x ∈ [a, b]. ■
+Este es un ejemplo típico de demostración de existencia no constructiva: probamos que q existe porque su
+inexistencia lleva a una contradicción, pero no aprendemos dónde está. Nótese también la reducción
+del caso del mínimo al del máximo mediante − f : un recurso que evita repetir el argumento.
+9
+¿Qué significa demostrar? Análisis Matemático I · UNED
+5.3 El teorema de Fermat sobre extremos
+Lema 5 (los límites respetan las desigualdades)
+Sean c ∈ R, r > 0 y h una función definida en (c, c + r) con h(x) ≤ 0 para todo x ∈ (c, c + r).
+Si existe L = l´ımx→c+ h(x), entonces L ≤ 0. Análogamente, si h(x) ≥ 0 en (c − r, c) y existe
+L = l´ımx→c− h(x), entonces L ≥ 0.
+Demostración. Probamos la primera afirmación (la segunda es análoga). Supongamos, por re-
+ducción al absurdo, que L > 0. Aplicando la definición de límite con ε = L/2, existe δ > 0 tal
+que |h(x) − L| < L/2 para todo x con c < x < c + δ; para esos x, h(x) > L − L/2 = L/2 > 0.
+Tomando x = c + 1
+2 m´ın{δ, r}, se tiene a la vez h(x) > 0 y h(x) ≤ 0: contradicción. Luego
+L ≤ 0. ■
+Teorema 6 (de Fermat)
+Sea f definida en (a, b) y sea c ∈ (a, b) tal que f (x) ≤ f (c) para todo x ∈ (a, b) (o bien
+f (x) ≥ f (c) para todo x ∈ (a, b)). Si f es derivable en c, entonces f ′(c) = 0.
+Idea En un máximo, la gráfica «no sube» a ningún lado. Los cocientes incrementales son ≤ 0 a la
+derecha de c y ≥ 0 a la izquierda; en el límite, la derivada tiene que ser a la vez ≤ 0 y ≥ 0.
+Demostración. Supongamos que f (x) ≤ f (c) para todo x ∈ (a, b). Para x ∈ (c, b) el numerador
+f (x) − f (c) es ≤ 0 y el denominador x − c es > 0, luego
+f (x) − f (c)
+x − c ≤ 0.
+Como f es derivable en c, el límite por la derecha de este cociente existe y vale f ′(c); por el
+Lema 5, f ′(c) ≤ 0. Para x ∈ (a, c) el numerador es ≤ 0 y el denominador < 0, de modo que el
+cociente es ≥ 0, y por el Lema 5, f ′(c) ≥ 0. Por tanto, f ′(c) = 0. Si f (x) ≥ f (c) para todo x, se
+aplica lo anterior a − f , cuya derivada en c es − f ′(c). ■
+Es esencial que c esté en el interior del intervalo: hemos usado puntos a ambos lados de c. En un
+punto del borde del intervalo el resultado es falso: f (x) = x alcanza su máximo en [0, 1] en x = 1,
+pero f ′(1) = 1̸ = 0.
+5.4 El teorema de Rolle
+Teorema 7 (de Rolle)
+Sean a < b y g continua en [a, b], derivable en (a, b) y con g(a) = g(b). Entonces existe
+c ∈ (a, b) tal que g′(c) = 0.
+En el Adams es el Teorema 15 de la sección 2.6.
+Idea La función alcanza un máximo y un mínimo (Weierstrass). Si alguno de ellos está en el interior,
+allí la derivada es nula (Fermat). Si ambos están en los extremos, como g(a) = g(b), la función es
+constante.
+10
+¿Qué significa demostrar? Análisis Matemático I · UNED
+Demostración. Por el Teorema 4 existen p, q ∈ [a, b] con g(p) ≤ g(x) ≤ g(q) para todo x ∈ [a, b].
+Distinguimos dos casos.
+Caso 1: p o q está en (a, b). Supongamos que q ∈ (a, b) (si es p, el argumento es idéntico). Entonces
+g(x) ≤ g(q) para todo x ∈ (a, b) y g es derivable en q; por el Teorema 6, g′(q) = 0. Basta tomar
+c = q.
+Caso 2: ni p ni q están en (a, b). Entonces p, q ∈ {a, b} y, como g(a) = g(b), se tiene g(p) = g(q) =
+g(a). Así, g(a) ≤ g(x) ≤ g(a) para todo x ∈ [a, b]: g es constante y g′(x) = 0 para todo x ∈ (a, b).
+Basta tomar, por ejemplo, c = a+b
+2 .
+Los dos casos cubren todas las posibilidades, lo que termina la demostración. ■
+Dónde entra cada hipótesis: la continuidad en [a, b], en el teorema de Weierstrass; la derivabilidad
+en (a, b), en el teorema de Fermat (caso 1); y la igualdad g(a) = g(b), en el caso 2. Un error frecuente
+es olvidar este segundo caso.
+5.5 El teorema del valor medio
+Teorema 8 (del valor medio)
+Sean a < b y f continua en [a, b] y derivable en (a, b). Entonces existe c ∈ (a, b) tal que
+f ′(c) = f (b) − f (a)
+b − a .
+Idea Si «inclinamos» la figura hasta que la cuerda AB quede horizontal, estamos en la situación del
+teorema de Rolle. Algebraicamente, restamos a f la recta que pasa por A y B: la diferencia vale lo
+mismo en a y en b.
+Demostración. Sea m = f (b) − f (a)
+b − a y definamos, para x ∈ [a, b],
+g(x) = f (x) − f (a) − m (x − a).
+La función g es continua en [a, b] y derivable en (a, b), porque lo son f y la función polinómica
+x ↦ → f (a) + m(x − a); además,
+g′(x) = f ′(x) − m para x ∈ (a, b).
+Por otra parte, g(a) = f (a) − f (a) − 0 = 0 y g(b) = f (b) − f (a) − m(b − a) = f (b) − f (a) −(︁
+f (b) − f (a))︁ = 0, luego g(a) = g(b). Por el Teorema 7, existe c ∈ (a, b) con g′(c) = 0, es decir,
+f ′(c) = m. ■
+¿De dónde sale g? No se «deduce»: se inventa. La demostración escrita oculta el proceso de descu-
+brimiento, que suele ser geométrico (la figura) o por analogía (reducir el problema nuevo a uno ya
+resuelto, aquí el teorema de Rolle). Esta es una de las lecciones más importantes: una demostración
+se descubre con intuición y prueba y error, y se escribe con rigor. Aquí hay una estrategia enseñable.
+Queremos aplicar Rolle; por ello buscamos una función con valores iguales en los extremos. La recta
+secante
+ℓ(x) = f (a) + f (b) − f (a)
+b − a (x − a)
+coincide con f en ambos extremos, de modo que elegir g = f − ℓ garantiza g(a) = g(b) = 0. Explicar
+esta secuencia permite comprender cómo se diseña la prueba.
+11
+¿Qué significa demostrar? Análisis Matemático I · UNED
+5.6 Mirando hacia atrás
+Ingrediente Dónde se usa
+Axioma del supremo Teorema 3 (existencia de α), Teorema 4 (existencia de M)
+Definición de supremo Lema 1, Teorema 4 (M − 1
+K no puede ser cota superior)
+Intervalo cerrado y acotado Teorema 3: b es cota superior de A, y f es continua en α aunque sea α = b
+Continuidad en [a, b] Lema 2, Teoremas 3 y 4, y por ellos en Rolle
+Derivabilidad en (a, b) Teorema de Fermat, aplicado en un punto interior
+g(a) = g(b) Caso 2 de la demostración de Rolle
+6 ¿Son necesarias todas las hipótesis?
+Una buena manera de entender un teorema es ver qué falla cuando se quita una hipótesis. Basta
+con un contraejemplo para cada una. No cumplir las hipótesis de un teorema no implica que su
+conclusión sea falsa; implica que ese teorema no garantiza que se cumpla.
+x1
+(a) No continua en x = 1
+x−1 1
+(b) No derivable en x = 0
+(a) Sin continuidad en un extremo. Sea f (x) = x para 0 ≤ x < 1 y f (1) = 0. Es derivable en
+(0, 1), con f ′(x) = 1, pero no es continua en 1. La cuerda tiene pendiente ( f (1) − f (0))/(1 −
+0) = 0, y no hay ningún c con f ′(c) = 0.
+(b) Sin derivabilidad en un punto interior. Sea f (x) = |x| en [−1, 1]. Es continua, pero no
+derivable en 0. La cuerda tiene pendiente 0, mientras que f ′(x) = ±1 en todos los puntos
+donde existe.
+(c) Sin completitud: el teorema es falso en Q. Consideremos f (x) = x3 − x solo para x racional
+en [0, 1]. Las definiciones de continuidad y derivada tienen perfecto sentido en Q, y f
+es continua y derivable, con f ′(x) = 3x2 − 1. Además, f (0) = f (1) = 0. Sin embargo,
+f ′(x) = 0 exige x2 = 1/3, que no tiene solución racional. El teorema de Rolle falla en Q.
+El ejemplo (c) es el más profundo. ¿Qué eslabón de la cadena se rompe? En R, el mínimo de
+x3 − x en [0, 1] se alcanza en x = 1/√3. En Q ese punto no existe y, como hay racionales tan
+cerca de 1/√3 como queramos, f no alcanza su mínimo en Q ∩ [0, 1] (ejercicio 10): falla el teorema
+de Weierstrass. Y falla porque en su demostración usamos el axioma del supremo, que Q no
+cumple. La intuición física del velocímetro presupone, sin saberlo, que el tiempo es un continuo
+completo como R. En el modelo matemático utilizado hemos representado el tiempo mediante
+un intervalo de números reales. La completitud de R es una de las propiedades que sustentan
+esta demostración.
+7 Por qué le importa a un físico
+Un teorema demostrado se convierte en una herramienta. Veamos dos consecuencias del teorema
+del valor medio que se usan constantemente en física.
+12
+¿Qué significa demostrar? Análisis Matemático I · UNED
+Corolario 9 (derivada nula implica función constante)
+Si f es continua en [a, b] y f ′(x) = 0 para todo x ∈ (a, b), entonces f es constante en [a, b].
+Demostración. Sea x ∈ (a, b]. La función f es continua en [a, x] y derivable en (a, x). Por el
+Teorema 8, existe c ∈ (a, x) con f (x) − f (a) = f ′(c) (x − a) = 0. Luego f (x) = f (a) para todo
+x ∈ [a, b]. ■
+Cada vez que un físico razona «como dE/dt = 0, la energía se conserva», está usando este
+corolario. Y no es una trivialidad: en Q es falso. La función definida en los racionales de [0, 2] por
+f (x) = 0 si x2 < 2 y f (x) = 1 si x2 > 2 tiene derivada nula en todo punto racional (es constante
+cerca de cada uno) y, sin embargo, no es constante.
+Corolario 10 (cota del error)
+Si f es continua en [a, b], derivable en (a, b) y | f ′(x)| ≤ L para todo x ∈ (a, b), entonces
+| f (x) − f (y)| ≤ L |x − y| para todos x, y ∈ [a, b].
+Demostración. Si x = y no hay nada que probar. Si x < y (el otro caso es simétrico), el Teorema 8
+en [x, y] da c ∈ (x, y) con | f (y) − f (x)| = | f ′(c)| |y − x| ≤ L |y − x|. ■
+Es la base de la propagación de errores: si medimos x con un error de, como mucho, ∆x, el error en
+f (x) es, como mucho, L ∆x. La desigualdad es una cota precisa siempre que | f ′| ≤ L en todo el
+intervalo que contiene el valor verdadero y el medido. Por ejemplo, si x0 es el valor medido, x el
+verdadero y ambos pertenecen a [a, b], entonces
+|x − x0| ≤ ∆x =⇒ | f (x) − f (x0)| ≤ L ∆x.
+Sustituir L por | f ′(x0)| sin justificar una cota uniforme suele dar solo una aproximación de primer
+orden, no una garantía del error.
+8 Errores frecuentes
+1. Comprobar ejemplos en lugar de demostrar. Recuérdese n2 + n + 41.
+2. Razonamiento circular: usar, en algún paso, lo que se quiere demostrar.
+3. «Se ve en el dibujo». Un dibujo sugiere ideas, pero por sí solo no sustituye la justificación
+de que el razonamiento cubre todos los casos: puede representar un caso particular y ocultar
+los demás.
+4. Demostrar el recíproco en lugar del enunciado pedido.
+5. Olvidar casos, como el caso 2 en la demostración de Rolle o la posibilidad de que el máximo
+o el mínimo se alcance en el borde del intervalo.
+6. Introducir objetos sin justificar que existen. «Sea c el punto donde f alcanza su máximo»
+exige saber que tal punto existe (Teorema de Weierstrass) y no presuponer que es único.
+7. Usar hipótesis que no se tienen, como la derivabilidad en los extremos a y b, o la continui-
+dad de f ′.
+8. Cambiar el orden de los cuantificadores, por ejemplo elegir δ antes de conocer ε.
+13
+¿Qué significa demostrar? Análisis Matemático I · UNED
+9 Ejercicios guiados
+Ejercicio 1. Escribe con cuantificadores la negación de los enunciados siguientes: (a) « f es
+continua en c»; (b) «existe c ∈ (a, b) tal que f ′(c) = 0» (con f derivable en (a, b)); (c) «para todo
+x ∈ [a, b], f (x) ≤ M».
+Indicación: usa la tabla de la sección 2.3. En (a), el resultado describe una función discontinua en c:
+interprétalo.
+Ejercicio 2. Enuncia el recíproco del teorema de Rolle y demuestra que es falso. Sean a < b y g
+continua en [a, b] y derivable en (a, b). ¿Es cierto que, si existe c ∈ (a, b) con g′(c) = 0, entonces
+g(a) = g(b)? Justifica la respuesta.
+Indicación: basta un contraejemplo.
+Ejercicio 3. Demuestra que si f es derivable en un intervalo abierto I y f ′(x) > 0 para todo x ∈ I,
+entonces f es estrictamente creciente en I.
+Indicación: dados x1 < x2 en I, aplica el teorema del valor medio en [x1, x2]. ¿Por qué f es continua
+en [x1, x2]?
+Ejercicio 4. Demuestra que | sen x − sen y| ≤ |x − y| para todos x, y ∈ R, y deduce que | sen x| ≤
+|x|.
+Indicación: Corolario 10.
+Ejercicio 5. Demuestra que la ecuación x3 + x − 1 = 0 tiene exactamente una solución real.
+Indicación: son dos afirmaciones: existencia y unicidad. Para la existencia, usa el teorema del
+valor intermedio (en el Adams, Teorema 9 de la sección 1.4) en [0, 1]. Para la unicidad, razona
+por reducción al absurdo: si hubiera dos soluciones, el teorema de Rolle daría un punto donde
+3x2 + 1 = 0.
+Ejercicio 6. Encuentra el error. Un estudiante escribe: «Demostración del teorema de Rolle: por el
+teorema de Weierstrass, g alcanza un máximo en un punto c. Por el teorema de Fermat, g′(c) = 0.»
+¿Qué falta? Da un ejemplo en el que el máximo se alcance solo en los extremos del intervalo (en
+ningún punto interior) y explica cómo lo resuelve la demostración del Teorema 7.
+Ejercicio 7. Sea f (x) = x2/3 =(︁ 3
+√x)︁ 2 en [−1, 1]. Comprueba que f (−1) = f (1) y que f ′(x)̸ = 0
+en todos los puntos donde existe. ¿Contradice esto el teorema de Rolle? ¿Qué hipótesis falla?
+Ejercicio 8. (Teorema del valor medio generalizado, Teorema 16 de la sección 2.6 del Adams.)
+Sean a < b y f , g continuas en [a, b] y derivables en (a, b). Demuestra que existe c ∈ (a, b) tal que(︁
+f (b) − f (a))︁ g′(c) =(︁ g(b) − g(a))︁ f ′(c).
+Indicación: aplica el teorema de Rolle a h(x) =(︁ f (b) − f (a))︁ g(x) −(︁ g(b) − g(a))︁ f (x). Calcula
+h(a) y h(b).
+Ejercicio 9. Un coche recorre 200 km en 2 horas. Demuestra que en algún instante su velocidad
+fue exactamente 100 km/h. Enuncia con precisión qué hipótesis matemáticas sobre la función
+posición s(t) estás utilizando y discute si son físicamente razonables.
+Ejercicio 10. (Avanzado.) Completa los detalles del ejemplo (c) de la sección 6.
+14
+¿Qué significa demostrar? Análisis Matemático I · UNED
+(a) Demuestra que no existe x ∈ Q con 3x2 = 1. Indicación: escribe x = p/q como fracción
+irreducible y obtén que 3 divide a p y a q.
+(b) Demuestra que f (x) = x3 − x no alcanza su mínimo en Q ∩ [0, 1]. Indicación: con s = 1/√3,
+comprueba que f (x) − f (s) = (x − s)2(x + 2s), y usa que entre dos números reales distintos
+siempre hay un racional.
+(c) Indica qué pasos de las demostraciones de los Teoremas 3 y 4 dejan de ser válidos si
+sustituimos R por Q. Indicación: la función 1/(3x2 − 1) es continua en todo punto de
+Q ∩ [0, 1], pero no está acotada.
+10 Continuidad y derivabilidad sobre los racionales
+10.1 Primero, el dominio de la función
+Una función f : Q → R asigna a cada número racional x un número real f (x). El dominio es
+Q; los valores de la función pertenecen a R y no tienen por qué ser racionales. Por ejemplo, la
+función f (x) = 2x + √2, definida para x ∈ Q, cumple f (1) = 2 + √2. Si α es irracional, f (α) no
+está definido. Esto no impide comparar los valores de f en puntos racionales cercanos entre sí.
+Recordemos una propiedad fundamental: entre dos números reales distintos siempre hay un
+racional. Se dice que Q es denso en R. En particular, hay racionales distintos de c tan próximos
+a c como queramos, tanto si c es racional como si es irracional. Los racionales no forman una
+cuadrícula con una separación mínima entre sus puntos.
+Idea Para estudiar un límite, la continuidad o la derivabilidad, los puntos en los que evaluamos
+una función deben pertenecer a su dominio. Si el dominio es Q, nos aproximamos mediante puntos
+racionales. No necesitamos asignar valores a la función en los irracionales.
+10.2 Límites tomados a través de puntos racionales
+Definición 10.1 (límite sobre los racionales)
+Sean f : Q → R y c ∈ R. Decimos que f (x) tiene límite L ∈ R cuando x tiende a c a través
+de los racionales, y escribimos
+l´ım
+x→c
+x∈Q
+f (x) = L,
+si para todo ε > 0 existe δ > 0 tal que
+x ∈ Q, 0 < |x − c| < δ =⇒ | f (x) − L| < ε.
+La definición tiene la misma estructura que la habitual. Dado un margen de error ε, debemos
+encontrar una distancia δ que sirva para todos los puntos racionales x suficientemente próximos a
+c, distintos de c.
+El número L es real y puede ser irracional. También ε y δ son números reales positivos: la
+restricción a Q afecta a los puntos x en los que evaluamos f . Comprobar unos cuantos valores
+racionales cercanos a c no demuestra que exista el límite.
+El límite puede estudiarse aunque c sea irracional, porque su definición no utiliza f (c). En cambio,
+para hablar de continuidad o de derivada en c necesitaremos que f (c) esté definido; para una función
+f : Q → R, esto exige c ∈ Q.
+15
+¿Qué significa demostrar? Análisis Matemático I · UNED
+Lema 11 (unicidad del límite sobre los racionales)
+Si l´ım
+x→c
+x∈Q
+f (x) existe, su valor es único.
+Demostración. Supongamos que hay dos límites distintos, L y M, y sea ε = |L − M|/3 > 0. Por
+las dos definiciones de límite, existen δ1, δ2 > 0 tales que
+| f (x) − L| < ε, | f (x) − M| < ε
+si x ∈ Q y 0 < |x − c| < m´ın{δ1, δ2}. La densidad de Q permite elegir uno de esos puntos x. Por
+la desigualdad triangular,
+|L − M| ≤ |L − f (x)| + | f (x) − M| < 2ε = 2
+3 |L − M|,
+lo que es imposible porque |L − M| > 0. ■
+10.3 Continuidad: controlar los cambios de valor
+Definición 10.2 (continuidad sobre los racionales)
+Sean f : Q → R y c ∈ Q. Decimos que f es continua en c si
+∀ε > 0 ∃δ > 0 ∀x ∈ Q : |x − c| < δ =⇒ | f (x) − f (c)| < ε.
+Decimos que f es continua en Q si lo es en cada punto de Q.
+Esta es la noción habitual de continuidad aplicada al dominio Q, con la distancia usual |x − c|. Se
+llama también continuidad relativa al dominio. En términos de límites, la condición es
+l´ım
+x→c
+x∈Q
+f (x) = f (c).
+En la definición de continuidad podemos incluir x = c, porque entonces | f (x) − f (c)| = 0.
+Ejemplo. La función f (x) = 2x + √2, con dominio Q, es continua en todos sus puntos.
+Demostración. Fijemos un racional c y un número ε > 0. Buscamos que | f (x) − f (c)| < ε. Como
+| f (x) − f (c)| = |2x − 2c| = 2|x − c|,
+basta elegir δ = ε/2. Para todo x ∈ Q con |x − c| < δ se cumple | f (x) − f (c)| < 2δ = ε. Como c
+era un racional arbitrario, la función es continua en Q. ■
+10.4 Derivabilidad: controlar los cocientes incrementales
+La continuidad controla f (x) − f (c). Para estudiar la derivabilidad comparamos ese cambio de
+valor con el cambio del argumento:
+f (x) − f (c)
+x − c , x̸ = c.
+Es la pendiente de la recta que une los puntos (c, f (c)) y (x, f (x)). Podemos formar ese cociente
+aunque la función solo esté definida en puntos racionales.
+16
+¿Qué significa demostrar? Análisis Matemático I · UNED
+Definición 10.3 (derivada relativa a los racionales)
+Sean f : Q → R y c ∈ Q. Decimos que f es derivable en c relativamente a Q si existe, como
+número real finito, el límite
+f ′
+Q(c) := l´ım
+x→c
+x∈Q, x̸ =c
+f (x) − f (c)
+x − c .
+Ese número se llama derivada relativa de f en c.
+Escribir f ′
+Q(c) = L significa que, para todo ε > 0, existe δ > 0 tal que
+x ∈ Q, 0 < |x − c| < δ =⇒⃓⃓⃓⃓ f (x) − f (c)
+x − c − L⃓⃓⃓⃓ < ε.
+Ahora exigimos que las pendientes se aproximen a un mismo número L. La unicidad del límite
+garantiza que esa derivada, cuando existe, tiene un único valor.
+La notación f ′
+Q recuerda que solo consideramos aproximaciones racionales. Si previamente
+hemos definido la derivada para funciones sobre intervalos reales abiertos, estamos amplian-
+do aquella definición. Debemos anunciarlo: no podemos cambiar el dominio sin explicar
+qué límite estamos tomando.
+Ejemplo. Si f (x) = x2 para x ∈ Q, entonces f ′
+Q(c) = 2c para todo c ∈ Q.
+Demostración. Fijemos c ∈ Q. Para x ∈ Q con x̸ = c,
+f (x) − f (c)
+x − c = x2 − c2
+x − c = x + c.
+Por tanto,⃓⃓⃓⃓
+f (x) − f (c)
+x − c − 2c⃓⃓⃓⃓ = |x − c|.
+Dado ε > 0, basta elegir δ = ε para verificar la definición de derivada relativa. ■
+Si escribimos h = x − c, como x y c son racionales, también h lo es. La misma derivada puede
+escribirse como
+f ′
+Q(c) = l´ım
+h→0
+h∈Q, h̸ =0
+f (c + h) − f (c)
+h .
+Los incrementos h pueden hacerse tan pequeños como queramos: no existe un menor incremento
+racional positivo.
+10.5 Relación con las nociones sobre los reales
+Teorema 12 (restricción de una función a los racionales)
+Sea F : R → R, sea f : Q → R definida por f (x) = F(x) para x ∈ Q, y sea c ∈ Q.
+(a) Si F es continua en c, entonces f es continua en c.
+(b) Si F es derivable en c, entonces f es derivable relativamente a Q en c, y f ′
+Q(c) = F′(c).
+17
+¿Qué significa demostrar? Análisis Matemático I · UNED
+Idea Una condición que se cumple para todos los puntos reales suficientemente próximos a c se
+cumple, en particular, para los racionales.
+Demostración. Si F es continua en c, el δ correspondiente a cada ε > 0 sirve para todos los puntos
+reales próximos a c; por tanto, sirve para los racionales. Además, f (c) = F(c).
+Si F es derivable en c, dado ε > 0 existe δ > 0 tal que
+0 < |x − c| < δ =⇒⃓⃓⃓⃓ F(x) − F(c)
+x − c − F′(c)⃓⃓⃓⃓ < ε
+para todo x ∈ R. Al restringirnos a x ∈ Q, el cociente es el de f , lo que prueba f ′
+Q(c) = F′(c). ■
+La misma observación se aplica si F está definida en un intervalo real: restringimos ese intervalo
+a sus puntos racionales. Esto permite calcular las derivadas relativas de polinomios usando las
+derivadas que ya conocemos sobre R.
+Teorema 13 (derivabilidad relativa implica continuidad)
+Si f : Q → R es derivable relativamente a Q en c ∈ Q, entonces f es continua en c.
+Idea Si los cocientes incrementales se aproximan a un número finito, están acotados cerca de c. Al
+multiplicarlos por x − c, el cambio de valor de la función se hace pequeño.
+Demostración. Sea L = f ′
+Q(c). Por la definición de derivada, aplicada con margen de error 1, existe
+ρ > 0 tal que⃓⃓⃓⃓
+f (x) − f (c)
+x − c⃓⃓⃓⃓ ≤ |L| + 1
+si x ∈ Q y 0 < |x − c| < ρ.
+Dado ε > 0, elegimos
+δ = m´ın{︃ ρ, ε
+|L| + 1}︃ > 0.
+Si x ∈ Q y 0 < |x − c| < δ, entonces
+| f (x) − f (c)| ≤ (|L| + 1)|x − c| < ε.
+Si x = c, la diferencia es cero. Esto demuestra la continuidad en c. ■
+El recíproco es falso también sobre Q. La función f (x) = |x|, para x ∈ Q, es continua porque⃓⃓
+|x| − |c|⃓⃓ ≤ |x − c|. Sin embargo, en c = 0,
+f (x) − f (0)
+x ={︄ 1, x > 0,
+−1, x < 0.
+Hay racionales de ambos signos arbitrariamente próximos a cero; por tanto, esos cocientes no tienen
+un mismo límite.
+18
+¿Qué significa demostrar? Análisis Matemático I · UNED
+10.6 Una derivada relativa nula no obliga a ser constante
+Las definiciones anteriores son coherentes, pero no conservan automáticamente todos los teore-
+mas que conocemos para intervalos reales. Veamos un ejemplo donde el dominio es decisivo.
+Sea α = √2 y definamos
+g : Q → R, g(x) ={︄ 0, x < α,
+1, x > α.
+No falta ningún caso del dominio: ningún racional es igual a α.
+Idea El cambio de valor se produce a ambos lados de un punto irracional. Cada punto del dominio
+queda a una distancia positiva de ese punto; en un entorno suficientemente pequeño de él, la función
+es constante.
+Fijemos c ∈ Q y tomemos
+δ0 = |c − α|
+2 > 0.
+Si x ∈ Q y |x − c| < δ0, los puntos x y c están al mismo lado de α, de modo que g(x) = g(c). En
+consecuencia, g es continua en c y, para x̸ = c,
+g(x) − g(c)
+x − c = 0.
+Por tanto,
+g′
+Q(c) = 0 para todo c ∈ Q, pero g(0) = 0̸ = 1 = g(2).
+No hay contradicción con el corolario sobre derivada nula: ese resultado exige una función
+definida en todos los puntos de un intervalo real, con las hipótesis de continuidad y derivabilidad
+indicadas. Aquí la función no está definida en α.
+La continuidad sobre Q tampoco garantiza que podamos extender la función a una función continua
+en toda R. En este ejemplo sería imposible: al aproximarnos a α mediante racionales menores, los
+valores son 0; al aproximarnos mediante racionales mayores, son 1. Ninguna elección de un valor en
+α hace continua la extensión en ese punto.
+10.7 Qué significa que Rolle falle sobre los racionales
+Sean a < b dos números racionales. Si el dominio es Q ∩ [a, b], usamos las mismas definiciones,
+considerando únicamente puntos x ∈ Q ∩ [a, b]. La continuidad se pide en todos los puntos del
+dominio; la derivabilidad relativa, en los puntos racionales de (a, b).
+Consideremos
+p : Q ∩ [0, 1] → R, p(x) = x3 − x.
+Como es la restricción de un polinomio real, es continua en su dominio y, para todo c ∈ Q ∩ (0, 1),
+p′
+Q(c) = 3c2 − 1.
+Además, p(0) = p(1) = 0. Sin embargo, p′
+Q(c) = 0 exigiría c2 = 1/3, que no tiene solución
+racional.
+Para comprobar esta última afirmación, supongamos que c = m/n, con m, n enteros sin factores
+comunes y n > 0. De 3c2 = 1 se obtiene 3m2 = n2. Entonces 3 divide a n; escribiendo n = 3k, resulta
+m2 = 3k2, y 3 divide también a m. Esto contradice que la fracción sea irreducible. Aquí se usa que, si
+un cuadrado entero es divisible por 3, también lo es el entero: los restos 1 y 2 al dividir por 3 dan
+19
+¿Qué significa demostrar? Análisis Matemático I · UNED
+cuadrados con resto 1.
+Por tanto, es falsa la afirmación obtenida al sustituir en Rolle el intervalo real por sus puntos
+racionales y la derivada usual por la relativa. El teorema habitual de Rolle sigue siendo válido.
+Para la función real P(x) = x3 − x, definida en todo [0, 1], el punto que proporciona Rolle es
+c = 1/√3. Ese punto existe en el intervalo real, pero no pertenece al dominio de p.
+Antes de aplicar un teorema, debemos comprobar también sobre qué conjunto está definida
+la función. La existencia de una derivada relativa sobre los racionales no permite aplicar los
+teoremas del valor medio ni el corolario sobre derivada nula que hemos demostrado para
+intervalos reales. La densidad de Q permite aproximarse tanto como se quiera; no convierte
+a Q en un intervalo de R.
+20
