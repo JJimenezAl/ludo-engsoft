@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: easy-rag
+Version: 0.1.0
+Summary: EASY-RAG: Extending EASY-CHATGPT with dynamic RAG, multi-document ingestion per assistant, ChromaDB collections, and grounded provenance.
+License-Expression: CC-BY-NC-SA-4.0
+Requires-Python: >=3.10
+Requires-Dist: collections-manager
+Requires-Dist: markitdown==0.1.6
+Requires-Dist: openai>=1.0.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: fastapi>=0.100.0
+Requires-Dist: uvicorn>=0.20.0
+Requires-Dist: httpx>=0.24.0
+Requires-Dist: pydantic>=2.0.0

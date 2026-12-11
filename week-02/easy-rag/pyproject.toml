@@ -1,0 +1,20 @@
+[project]
+name = "easy-rag"
+version = "0.1.0"
+description = "EASY-RAG: Extending EASY-CHATGPT with dynamic RAG, multi-document ingestion per assistant, ChromaDB collections, and grounded provenance."
+license = "CC-BY-NC-SA-4.0"
+requires-python = ">=3.10"
+dependencies = [
+    "collections-manager",
+    "markitdown==0.1.6",
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.20.0",
+    "httpx>=0.24.0",
+    "pydantic>=2.0.0",
+    "python-multipart>=0.0.6",
+]
+
+[tool.uv.sources]
+collections-manager = { path = "../collections-manager", editable = true }

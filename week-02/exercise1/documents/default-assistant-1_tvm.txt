@@ -1,0 +1,11 @@
+El teorema del valor medio, que estudiaremos con detalle, se puede aplicar a un ejemplo físico
+sencillo como sigue:
+Si un coche recorre 200 km en 2 horas, en algún instante su velocímetro ha marcado exacta-
+mente 100 km/h.
+Anotación 1: Formulación precisa
+Una formulación matemáticamente más precisa de este ejemplo toma s(t) como la distancia acumula-
+da en kilómetros y toma t como la variable en horas. Si s es continua en [0, 2], derivable en (0, 2) y
+s(2) − s(0) = 200, entonces
+∃c ∈ (0, 2) : s′(c) = 100 km/h.
+2
+

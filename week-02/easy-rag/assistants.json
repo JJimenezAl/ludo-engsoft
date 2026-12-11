@@ -1,0 +1,8 @@
+[
+  {
+    "id": "handbook",
+    "name": "Acme Handbook Assistant",
+    "description": "Default assistant with company handbook knowledge",
+    "created_at": "2026-12-11"
+  }
+]

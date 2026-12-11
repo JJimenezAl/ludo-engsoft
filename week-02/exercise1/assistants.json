@@ -4,7 +4,7 @@
     "name": "Document Assistant",
     "system_prompt": "You are a knowledgeable assistant. Answer using only the provided context. If the answer cannot be found in the context, politely state that you don't know based on the document.",
     "prompt_template": "Context:\n----\n{context}\n----\n\nUser Question: {user_input}",
-    "document_filename": "demostraciones.txt",
-    "document_path": "/home/python/Documentos/cursos/LLM/ludo-engsoft/week-02/exercise1/documents/default-assistant-1_demostraciones.txt"
+    "document_filename": "tvm.txt",
+    "document_path": "/home/python/Documentos/cursos/LLM/ludo-engsoft/week-02/exercise1/documents/default-assistant-1_tvm.txt"
   }
 ]
